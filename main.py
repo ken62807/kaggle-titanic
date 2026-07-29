@@ -1,0 +1,49 @@
+# =======================
+# Imports
+# =======================
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.neighbors import KNeighborsClassifier
+
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+from sklearn.preprocessing import StandardScaler
+
+# =======================
+# Data Loading
+# =======================
+
+train = pd.read_csv("data\\train.csv")
+test = pd.read_csv("data\\test.csv")
+
+# =======================
+# Data Exploration
+# =======================
+
+print(train.describe(), "\n")
+train.info()
+print("\n", train.select_dtypes(exclude="number").head())
+
+plt.figure(figsize=(5, 4))
+sns.countplot(train["Embarked"])
+plt.title("Number of passengers by Embarked")
+plt.savefig("images\\embarked_distribution", dpi=300, bbox_inches="tight")
+plt.show()
+
+plt.figure(figsize=(5, 4))
+sns.boxplot(train["Fare"])
+plt.title("Checking for outliers in the Fare column")
+plt.savefig("images\\Fare_outliers", dpi=300, bbox_inches="tight")
+plt.show()
+
+plt.figure(figsize=(5, 4))
+sns.boxplot(train["Age"])
+plt.title("Checking for outliers in the Age column")
+plt.savefig("images\\Age_outliers", dpi=300, bbox_inches="tight")
+plt.show()
