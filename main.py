@@ -47,3 +47,18 @@ sns.boxplot(train["Age"])
 plt.title("Checking for outliers in the Age column")
 plt.savefig("images\\Age_outliers", dpi=300, bbox_inches="tight")
 plt.show()
+
+# =======================
+# Features Selection
+# =======================
+
+X = train[["Pclass", "Sex", "Age", "SibSp", "Parch", "Fare", "Embarked"]]
+y = train["Survived"]
+
+# =======================
+# Train-Test-Split
+# =======================
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
