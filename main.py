@@ -76,3 +76,18 @@ X_train["Age"] = X_train["Age"].fillna(median_age)
 X_test["Age"] = X_test["Age"].fillna(median_age)
 
 X_train["Embarked"] = X_train["Embarked"].fillna(X_train["Embarked"].mode()[0])
+
+# =======================
+# Encoding
+# =======================
+
+def encode(df: pd.DataFrame) -> pd.DataFrame:
+
+    df["Sex"] = df["Sex"].map({"male": 0, "female": 1})
+
+    df["Embarked"] = df["Embarked"].map({"C": 0, "Q": 1, "S": 2})
+
+    return df
+
+X_train = encode(X_train)
+X_test = encode(X_test)
