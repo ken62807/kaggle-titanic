@@ -1,7 +1,7 @@
 # =======================
 # Imports
 # =======================
-
+from numpy import nan
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -62,3 +62,17 @@ y = train["Survived"]
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42
 )
+
+# =======================
+# Data Cleaning
+# =======================
+
+print(X_train.isna().sum())
+print(X_test.isna().sum())
+
+median_age = X_train["Age"].median()
+
+X_train["Age"] = X_train["Age"].fillna(median_age)
+X_test["Age"] = X_test["Age"].fillna(median_age)
+
+X_train["Embarked"] = X_train["Embarked"].fillna(X_train["Embarked"].mode()[0])
