@@ -123,3 +123,15 @@ knn.fit(X_train_scaled, y_train)
 # Tree-based models
 dec_tree.fit(X_train, y_train)
 ran_for.fit(X_train, y_train)
+
+# =======================
+# Model Prediction
+# =======================
+
+# Models using scaled features
+y_pred_logistic = log_reg.predict(X_test_scaled)
+y_pred_knn = knn.predict(X_test_scaled)
+
+# Tree-based models
+y_pred_tree = dec_tree.predict(X_test)
+y_pred_forest = ran_for.predict(X_test)
