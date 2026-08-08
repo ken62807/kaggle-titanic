@@ -135,3 +135,23 @@ y_pred_knn = knn.predict(X_test_scaled)
 # Tree-based models
 y_pred_tree = dec_tree.predict(X_test)
 y_pred_forest = ran_for.predict(X_test)
+
+# =======================
+# Model Evaluation
+# =======================
+
+print("=" * 42)
+print(f"Logistic Regression Accuracy: {accuracy_score(y_test, y_pred_logistic)}")
+print("=" * 42, "\n")
+
+print("=" * 42)
+print(f"KNN Accuracy: {accuracy_score(y_test, y_pred_knn)}")
+print("=" * 42, "\n")
+
+print("=" * 42)
+print(f"Decision Tree Accuracy: {accuracy_score(y_test, y_pred_tree)}")
+print("=" * 42, "\n")
+
+print("=" * 42)
+print(f"Random Forest Accuracy: {accuracy_score(y_test, y_pred_forest)}")
+print("=" * 42)
