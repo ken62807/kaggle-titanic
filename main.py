@@ -102,3 +102,12 @@ scaler = StandardScaler()
 
 X_train_scaled = scaler.fit_transform(X_train)
 X_test_scaled = scaler.transform(X_test)
+
+# =======================
+# Model Selection
+# =======================
+
+log_reg = LogisticRegression()
+dec_tree = DecisionTreeClassifier()
+ran_for = RandomForestClassifier()
+knn = KNeighborsClassifier()
