@@ -108,8 +108,8 @@ X_test_scaled = scaler.transform(X_test)
 # =======================
 
 log_reg = LogisticRegression()
-dec_tree = DecisionTreeClassifier()
-ran_for = RandomForestClassifier()
+dec_tree = DecisionTreeClassifier(random_state=42)
+ran_for = RandomForestClassifier(random_state=42)
 knn = KNeighborsClassifier()
 
 # =======================
