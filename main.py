@@ -81,6 +81,7 @@ X_train["Embarked"] = X_train["Embarked"].fillna(X_train["Embarked"].mode()[0])
 # Encoding
 # =======================
 
+
 def encode(df: pd.DataFrame) -> pd.DataFrame:
 
     df["Sex"] = df["Sex"].map({"male": 0, "female": 1})
@@ -89,5 +90,15 @@ def encode(df: pd.DataFrame) -> pd.DataFrame:
 
     return df
 
+
 X_train = encode(X_train)
 X_test = encode(X_test)
+
+# =======================
+# Scaling
+# =======================
+
+scaler = StandardScaler()
+
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
