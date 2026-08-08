@@ -111,3 +111,15 @@ log_reg = LogisticRegression()
 dec_tree = DecisionTreeClassifier()
 ran_for = RandomForestClassifier()
 knn = KNeighborsClassifier()
+
+# =======================
+# Model Training
+# =======================
+
+# Models that benefit from scaling
+log_reg.fit(X_train_scaled, y_train)
+knn.fit(X_train_scaled, y_train)
+
+# Tree-based models
+dec_tree.fit(X_train, y_train)
+ran_for.fit(X_train, y_train)
