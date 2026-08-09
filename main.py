@@ -155,3 +155,29 @@ print("=" * 42, "\n")
 print("=" * 42)
 print(f"Random Forest Accuracy: {accuracy_score(y_test, y_pred_forest)}")
 print("=" * 42)
+
+
+# =======================
+# Final Training Data
+# =======================
+
+# Prepare X and y
+X_final = train[["Pclass", "Sex", "Age", "SibSp", "Parch", "Fare", "Embarked"]]
+y_final = train["Survived"]
+
+# Fill missing values
+print(X_final.isna().sum())
+
+final_age_median = X_final["Age"].median()
+X_final["Age"] = X_final["Age"].fillna(final_age_median)
+
+final_embarked_mode = X_final["Embarked"].mode()[0]
+X_final["Embarked"] = X_final["Embarked"].fillna(final_embarked_mode)
+
+# Encode
+X_final = encode(X_final)
+
+# Scale
+scaler = StandardScaler()
+
+X_final_scaled = scaler.fit_transform(X_final)
