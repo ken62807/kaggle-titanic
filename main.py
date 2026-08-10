@@ -33,7 +33,7 @@ print("\n", train.select_dtypes(exclude="number").head())
 plt.figure(figsize=(5, 4))
 sns.countplot(train["Embarked"])
 plt.title("Number of passengers by Embarked")
-plt.savefig("images\\embarked_distribution", dpi=300, bbox_inches="tight")
+plt.savefig("images\\Embarked_distribution", dpi=300, bbox_inches="tight")
 plt.show()
 
 plt.figure(figsize=(5, 4))
@@ -181,3 +181,37 @@ X_final = encode(X_final)
 scaler = StandardScaler()
 
 X_final_scaled = scaler.fit_transform(X_final)
+
+# =======================
+# Kaggle Test Data
+# =======================
+
+# Prepare final test
+final_test = test[["Pclass", "Sex", "Age", "SibSp", "Parch", "Fare", "Embarked"]].copy()
+
+# Explore data
+plt.figure(figsize=(5, 4))
+sns.boxplot(final_test["Age"])
+plt.title("Age Outliers - Kaggle Test Data")
+plt.savefig("images\\Age_outliers_test", dpi=300, bbox_inches="tight")
+plt.show()
+
+plt.figure(figsize=(5, 4))
+sns.boxplot(final_test["Fare"])
+plt.title("Fare Outliers - Kaggle Test Data")
+plt.savefig("images\\Fare_outliers_test", dpi=300, bbox_inches="tight")
+plt.show()
+
+# Fill missing values
+print(final_test.isna().sum())
+
+final_age_median = X_final["Age"].median()
+final_test["Age"] = final_test["Age"].fillna(final_age_median)
+
+final_test["Fare"] = final_test["Fare"].fillna(X_final["Fare"].median())
+
+# Encode
+final_test = encode(final_test)
+
+# Scale
+final_test_scaled = scaler.transform(final_test)
