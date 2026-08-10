@@ -224,3 +224,9 @@ final_test_scaled = scaler.transform(final_test)
 final_model = LogisticRegression()
 
 final_model.fit(X_final_scaled, y_final)
+
+# =======================
+# Final Model Prediction
+# =======================
+
+y_pred_final = final_model.predict(final_test_scaled)
