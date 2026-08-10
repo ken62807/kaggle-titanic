@@ -230,3 +230,12 @@ final_model.fit(X_final_scaled, y_final)
 # =======================
 
 y_pred_final = final_model.predict(final_test_scaled)
+
+# =======================
+# Create Submission
+# =======================
+
+submission = pd.DataFrame(
+    {"PassengerId": test["PassengerId"], "Survived": y_pred_final}
+)
+submission.to_csv("submission.csv", index=False)
