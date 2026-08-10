@@ -215,3 +215,12 @@ final_test = encode(final_test)
 
 # Scale
 final_test_scaled = scaler.transform(final_test)
+
+# =======================
+# Final Model Training
+# =======================
+
+# Select final model
+final_model = LogisticRegression()
+
+final_model.fit(X_final_scaled, y_final)
